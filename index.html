@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QuizEduca — Protótipo</title>
+<link rel="stylesheet" href="css/style.css">
+
+
+  
+</head>
+<body>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
+
+  </script>
+  <div class="container">
+    <div class="card">
+      <h1 class="h1">QuizEduca — Protótipo</h1>
+      <p class="small">Escolha o nível e a disciplina para começar. Este protótipo inclui 50 perguntas com explicações.</p>
+      <div class="grid" style="margin-top:12px">
+        <div>
+          <label for="level">Nível</label>
+          <select id="level">
+            <option value="Primario">Primário</option>
+            <option value="Secundario">Secundário</option>
+            <option value="Tecnico">Técnico</option>
+          </select>
+
+              <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="btn" id="startBtn" >Iniciar Quiz</button>
+            <button class="btn btn-f" id="">Fechar Quiz</button>
+            </div>
+
+           
+          </div>
+
+          
+      </div>
+
+     
+
+      <div id="finalArea" style="display:none;margin-top:12px">
+        <div class="card result" id="finalCard"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  document.getElementById("startBtn").addEventListener("click", function () {
+    const nivel = document.getElementById("level").value;
+
+    if (nivel === "Primario") {
+      window.location.href = "primario.html";
+    }
+    else if (nivel === "Secundario") {
+      window.location.href = "secundario.html";
+    }
+    else if (nivel === "Tecnico") {
+      window.location.href = "tecnico.html";
+    }
+  });
+</script>
+
+  <script>
+    // Lista de disciplinas
+    const disciplines = [
+      'Matemática','Língua Portuguesa','Física','Química','Biologia','História','Geografia','Inglês','Informática','Cultura Geral'
+    ];
+
+    const disciplineSelect = document.getElementById('discipline');
+    disciplines.forEach(d=>{
+      const o = document.createElement('option'); o.value = d; o.textContent = d; disciplineSelect.appendChild(o);
+    });
+
+    // Base de 50 perguntas. Cada pergunta tem: id, disciplina, nivel, enunciado, options [A-D], answer (A-D), explicacao
+    const questions = [
+      // Matemática (5)
+      {id:1,disc:'Matemática',nivel:'Primario',q:'Quanto é 8 × 7?',opts:['54','56','58','64'],a:1,exp:'8 multiplicado por 7 é 56.'},
+      {id:2,disc:'Matemática',nivel:'Primario',q:'Qual é o resultado de 45 + 27?',opts:['72','62','68','80'],a:0,exp:'45 + 27 = 72.'},
+      {id:3,disc:'Matemática',nivel:'Secundario',q:'Qual é a área de um retângulo 5m × 8m?',opts:['13 m²','40 m²','26 m²','80 m²'],a:1,exp:'Área = base × altura = 5 × 8 = 40 m².'},
+      {id:4,disc:'Matemática',nivel:'Secundario',q:'Resolver: 3x + 5 = 20. Qual é x?',opts:['5','10','15','20'],a:0,exp:'3x = 15, logo x = 5.'},
+      {id:5,disc:'Matemática',nivel:'Tecnico',q:'Qual a média aritmética dos números 4, 8, 12, 16?',opts:['10','12','9','8'],a:0,exp:'Soma = 40; média = 40/4 = 10.'},
+
+      // Língua Portuguesa (5)
+      {id:6,disc:'Língua Portuguesa',nivel:'Primario',q:'Qual é a forma correta: "Houveram muitos" ou "Houve muitos"?',opts:['Houveram muitos','Houve muitos','Nenhuma','Ambas'],a:1,exp:'O verbo "haver" no sentido de existir é impessoal: "Houve/Há muitos".'},
+      {id:7,disc:'Língua Portuguesa',nivel:'Primario',q:'Qual é o plural de "carro"?',opts:['Carros','Carroes','Carri','Carroses'],a:0,exp:'Plural de carro é carros.'},
+      {id:8,disc:'Língua Portuguesa',nivel:'Secundario',q:'Classifique a palavra "rapidamente".',opts:['Substantivo','Verbo','Adjetivo','Advérbio'],a:3,exp:'"Rapidamente" é um advérbio (modo).'},
+      {id:9,disc:'Língua Portuguesa',nivel:'Secundario',q:'Assinale a frase com concordância correta.',opts:['Os estudante foram à aula','Os estudantes foram à aula','Os estudantes foi à aula','Os estudante fora à aula'],a:1,exp:'Sujeito plural exige verbo no plural: "Os estudantes foram".'},
+      {id:10,disc:'Língua Portuguesa',nivel:'Tecnico',q:'O que é uma oração subordinada? ',opts:['Uma frase independente','Uma frase sem verbo','Uma oração dependente de outra','Uma interjeição'],a:2,exp:'Oração subordinada depende sintaticamente de outra (oração principal).'},
+       {id:11,disc:'Língua Portuguesa',nivel:'Tecnico',q:'Qual é o nome completo do "ACG"?',opts:['Armando Carlos Garcia','Alcides Giconda','Alcides Carlos Garcia','Alcides Candido Giconda'],a:3,exp:'O nome completo do ACG é Alcides Candido Giconda.'},
+
+      // Física (5)
+      {id:11,disc:'Física',nivel:'Primario',q:'O que é gravidade?',opts:['Força que empurra para cima','Força que atrai massa','Luz do Sol','Um líquido'],a:1,exp:'Gravidade é a força que atrai objetos com massa.'},
+      {id:12,disc:'Física',nivel:'Primario',q:'Qual a unidade de medida da massa no SI?',opts:['Metro','Segundo','Quilograma','Ampere'],a:2,exp:'Massa é medida em quilograma (kg).'},
+      {id:13,disc:'Física',nivel:'Secundario',q:'Velocidade média = distância / tempo. Se percorres 100 km em 2 h, qual a velocidade?',opts:['50 km/h','100 km/h','200 km/h','25 km/h'],a:0,exp:'100 km ÷ 2 h = 50 km/h.'},
+      {id:14,disc:'Física',nivel:'Secundario',q:'Energia potencial depende principalmente de que grandeza?',opts:['Velocidade','Massa e altura','Cor','Temperatura'],a:1,exp:'Energia potencial gravitacional ≈ m g h — depende da massa e da altura.'},
+      {id:15,disc:'Física',nivel:'Tecnico',q:'Qual a fórmula da segunda lei de Newton?',opts:['F = m/a','F = m × a','E = m c²','V = I R'],a:1,exp:'Segunda lei: Força = massa × aceleração (F = m·a).'},
+
+      // Química (5)
+      {id:16,disc:'Química',nivel:'Primario',q:'Qual é o símbolo químico da água?',opts:['O','H2','H2O','HO2'],a:2,exp:'Água é H2O (2 átomos de hidrogénio e 1 de oxigénio).'},
+      {id:17,disc:'Química',nivel:'Primario',q:'O que é um elemento?',opts:['Mistura','Substância simples','Uma reação','Um átomo só'],a:1,exp:'Elemento é uma substância composta por átomos do mesmo tipo.'},
+      {id:18,disc:'Química',nivel:'Secundario',q:'pH menor que 7 indica uma solução:',opts:['Ácida','Básica','Neutra','Oxidante'],a:0,exp:'pH < 7 → solução ácida.'},
+      {id:19,disc:'Química',nivel:'Secundario',q:'Qual a unidade para quantidade de matéria?',opts:['Mol','Liter','Grama','Metro'],a:0,exp:'A unidade de quantidade de substância é o mol.'},
+      {id:20,disc:'Química',nivel:'Tecnico',q:'Ligação entre Na e Cl forma que tipo de composto?',opts:['Iónico','Covalente','Metálico','Coordenação'],a:0,exp:'Na doa eletrões ao Cl formando uma ligação iónica (sal).'},
+
+      // Biologia (5)
+      {id:21,disc:'Biologia',nivel:'Primario',q:'O que as plantas produzem pela fotossíntese?',opts:['Oxigénio e glicose','Dióxido de carbono','Água e sal','Rochas'],a:0,exp:'Fotossíntese gera glicose e libera oxigénio.'},
+      {id:22,disc:'Biologia',nivel:'Primario',q:'Qual é o órgão que bombeia sangue?',opts:['Pulmão','Coração','Fígado','Rim'],a:1,exp:'O coração bombeia o sangue pelo corpo.'},
+      {id:23,disc:'Biologia',nivel:'Secundario',q:'Qual célula tem núcleo definido?',opts:['Procariota','Eucariota','Vírus','Bactéria'],a:1,exp:'Células eucariotas têm núcleo verdadeiro.'},
+      {id:24,disc:'Biologia',nivel:'Secundario',q:'O que é a mitose?',opts:['Divisão celular para reprodução','Fusão de células','Respiração celular','Fotossíntese'],a:0,exp:'Mitose é divisão celular que gera células-filhas idênticas.'},
+      {id:25,disc:'Biologia',nivel:'Tecnico',q:'Qual a função principal dos ribossomos?',opts:['Produzir energia','Sintetizar proteínas','Armazenar água','Reproduzir ADN'],a:1,exp:'Ribossomos sintetizam proteínas a partir do mRNA.'},
+
+      // História (5)
+      {id:26,disc:'História',nivel:'Primario',q:'Quem foi o primeiro presidente de Angola independente?',opts:['Agostinho Neto','Dos Santos','Jonas Savimbi','Samakuva'],a:0,exp:'Agostinho Neto foi o primeiro presidente (1975).'},
+      {id:27,disc:'História',nivel:'Primario',q:'O que significa "independência" de um país?',opts:['Perder território','Ter autonomia política','Ser outra nação','Trocar moeda'],a:1,exp:'Independência é autonomia política e soberania. '},
+      {id:28,disc:'História',nivel:'Secundario',q:'A Revolução Industrial iniciou-se em que país?',opts:['Portugal','França','Reino Unido','EUA'],a:2,exp:'A Revolução Industrial começou no Reino Unido no século XVIII.'},
+      {id:29,disc:'História',nivel:'Secundario',q:'Qual foi uma consequência direta das Grandes Navegações?',opts:['Isolamento cultural','Abertura de rotas comerciais','Fim da escrita','Invenção da eletricidade'],a:1,exp:'As Grandes Navegações abriram novas rotas comerciais e contacto entre povos.'},
+      {id:30,disc:'História',nivel:'Tecnico',q:'O que foi o Apartheid?',opts:['Um tipo de culinária','Regime de segregação racial na África do Sul','Um idioma','Uma moeda'],a:1,exp:'Apartheid foi política oficial de segregação racial na África do Sul.'},
+
+      // Geografia (5)
+      {id:31,disc:'Geografia',nivel:'Primario',q:'Qual é o maior oceano do mundo?',opts:['Atlântico','Índico','Pacífico','Ártico'],a:2,exp:'O Oceano Pacífico é o maior. '},
+      {id:32,disc:'Geografia',nivel:'Primario',q:'O que é um continente?',opts:['Uma ilha pequena','Uma grande massa de terra','Um rio','Uma montanha'],a:1,exp:'Continente é grande massa de terra contínua.'},
+      {id:33,disc:'Geografia',nivel:'Secundario',q:'O que é latitude?',opts:['Distância ao Meridiano de Greenwich','Distância ao Equador','Altura sobre o nível do mar','Clima'],a:1,exp:'Latitude mede a distância ao Equador (norte/sul).'},
+      {id:34,disc:'Geografia',nivel:'Secundario',q:'Qual é a capital de Angola?',opts:['Luanda','Benguela','Huambo','Lubango'],a:0,exp:'Luanda é a capital de Angola.'},
+      {id:35,disc:'Geografia',nivel:'Tecnico',q:'O que é uma bacia hidrográfica?',opts:['Uma montanha','Área drenada por um rio principal','Um lago artificial','Uma planície'],a:1,exp:'Bacia hidrográfica é a área que drena para um rio principal.'},
+
+      // Inglês (5)
+      {id:36,disc:'Inglês',nivel:'Primario',q:'Como se diz "Olá" em inglês?',opts:['Hello','Hola','Ola','Salut'],a:0,exp:'"Hello" significa "Olá" em inglês.'},
+      {id:37,disc:'Inglês',nivel:'Primario',q:'Qual é o verbo "to be" na 1ª pessoa do singular?',opts:['Are','Is','Am','Be'],a:2,exp:'I am — "am" é usado com I.'},
+      {id:38,disc:'Inglês',nivel:'Secundario',q:'Traduza: "She studies every day."',opts:['Ela estuda todo dia','Ela dorme sempre','Ela come sempre','Ela corre sempre'],a:0,exp:'"She studies every day" → "Ela estuda todo dia."'},
+      {id:39,disc:'Inglês',nivel:'Secundario',q:'Escolha o comparativo de "good".',opts:['gooder','better','more good','best'],a:1,exp:'Comparativo de "good" é "better".'},
+      {id:40,disc:'Inglês',nivel:'Tecnico',q:'O que é o present perfect? Exemplo: "I have eaten."',opts:['Ação no passado sem ligação ao presente','Ação presente','Futuro','Imperativo'],a:0,exp:'Present perfect liga passado ao presente; ação completada com relevância atual.'},
+
+      // Informática (5)
+      {id:41,disc:'Informática',nivel:'Primario',q:'O que é um navegador (browser)?',opts:['Programa para editar fotos','Programa para aceder à internet','Uma impressora','Um hardware'],a:1,exp:'Browser é aplicativo para navegar na web (ex: Chrome, Firefox).'},
+      {id:42,disc:'Informática',nivel:'Primario',q:'O que significa "CPU"?',opts:['Central Processing Unit','Computer Primary Unit','Central Print Unit','Control Power Unit'],a:0,exp:'CPU = Central Processing Unit (unidade central de processamento).'},
+      {id:43,disc:'Informática',nivel:'Secundario',q:'O que é armazenamento em nuvem (cloud)?',opts:['Guardar dados localmente','Guardar dados em servidores remotos','Imprimir documentos','Formatar disco'],a:1,exp:'Cloud significa armazenar dados em servidores acessíveis via internet.'},
+      {id:44,disc:'Informática',nivel:'Secundario',q:'O que é um algoritmo?',opts:['Um computador','Conjunto de passos para resolver um problema','Um vírus','Um sistema operativo'],a:1,exp:'Algoritmo é sequência finita de passos para executar uma tarefa.'},
+      {id:45,disc:'Informática',nivel:'Tecnico',q:'O que é HTML?',opts:['Linguagem de estilo','Linguagem de marcação para páginas web','Linguagem de programação para IA','Um banco de dados'],a:1,exp:'HTML é linguagem de marcação usada para estruturar páginas web.'},
+
+      // Cultura Geral (5)
+      {id:46,disc:'Cultura Geral',nivel:'Primario',q:'Quantos dias tem um ano (aproximado)?',opts:['360','365','400','350'],a:1,exp:'Um ano tem aproximadamente 365 dias.'},
+      {id:47,disc:'Cultura Geral',nivel:'Primario',q:'Qual é a cor da bandeira de Angola que representa o sangue derramado?',opts:['Preto','Vermelho','Amarelo','Verde'],a:1,exp:'O vermelho na bandeira simboliza o sangue derramado.'},
+      {id:48,disc:'Cultura Geral',nivel:'Secundario',q:'Quem escreveu "Dom Quixote"?',opts:['Miguel de Cervantes','William Shakespeare','Fernando Pessoa','Jorge Amado'],a:0,exp:'"Dom Quixote" foi escrito por Miguel de Cervantes.'},
+      {id:49,disc:'Cultura Geral',nivel:'Secundario',q:'O que é ONU?',opts:['Organização não governamental','Organização das Nações Unidas','Um país','Um partido político'],a:1,exp:'ONU = Organização das Nações Unidas.'},
+      {id:50,disc:'Cultura Geral',nivel:'Tecnico',q:'Qual é a capital da França?',opts:['Lyon','Paris','Marselha','Nice'],a:1,exp:'Paris é a capital da França.'}
+    ];
+
+    // Estado do quiz
+    let state = {filtered:[],index:0,score:0,answers:[]};
+
+    // UI hooks
+    const startBtn = document.getElementById('startBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const quizArea = document.getElementById('quizArea');
+    const finalArea = document.getElementById('finalArea');
+    const questionBox = document.getElementById('questionBox');
+    const optionsDiv = document.getElementById('options');
+    const explanationDiv = document.getElementById('explanation');
+    const metaLevel = document.getElementById('metaLevel');
+    const metaDisc = document.getElementById('metaDisc');
+    const scoreSpan = document.getElementById('score');
+    const totalSpan = document.getElementById('total');
+    const currentSpan = document.getElementById('current');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const finishBtn = document.getElementById('finishBtn');
+    const historyDiv = document.getElementById('history');
+
+    function updateHistory(){
+      const hist = JSON.parse(localStorage.getItem('quizedu_history')||'[]');
+      historyDiv.innerHTML = hist.slice(-10).reverse().map(h=>`<div> ${h.date} — ${h.disciplina} (${h.nivel}) — Pontos: ${h.score}/${h.total}</div>`).join('')||'<div class="small">Sem histórico</div>';
+    }
+
+    resetBtn.onclick = ()=>{
+      localStorage.removeItem('quizedu_history');
+      updateHistory();
+      alert('Progresso de histórico reiniciado.');
+    }
+
+    startBtn.onclick = ()=>{
+      const nivel = document.getElementById('level').value;
+      const disc = document.getElementById('discipline').value;
+      const mode = document.getElementById('mode').value;
+      startQuiz(nivel,disc,mode);
+    }
+
+    function startQuiz(nivel,disc,mode){
+      // Filtrar perguntas por nível e disciplina
+      state.filtered = questions.filter(q=>q.nivel===nivel && q.disc===disc);
+      // Se não houver perguntas suficientes, expandir para disciplina com qualquer nível
+      if(state.filtered.length===0){
+        state.filtered = questions.filter(q=>q.disc===disc);
+      }
+      state.index = 0; state.score = 0; state.answers = [];
+      document.getElementById('total').textContent = state.filtered.length;
+      document.getElementById('score').textContent = 0;
+      document.getElementById('current').textContent = 1;
+      metaLevel.textContent = nivel; metaDisc.textContent = disc;
+      quizArea.style.display = 'block'; finalArea.style.display='none'; explanationDiv.textContent='';
+      renderQuestion();
+    }
+
+    function renderQuestion(){
+      const q = state.filtered[state.index];
+      if(!q){return}
+      questionBox.innerHTML = `<strong>P${state.index+1}:</strong> ${q.q}`;
+      optionsDiv.innerHTML = '';
+      q.opts.forEach((opt,i)=>{
+        const d = document.createElement('div'); d.className='option'; d.tabIndex=0; d.textContent = `${String.fromCharCode(65+i)}. ${opt}`;
+        d.onclick = ()=> selectOption(i);
+        optionsDiv.appendChild(d);
+      });
+      explanationDiv.textContent='';
+      document.getElementById('current').textContent = state.index+1;
+    }
+
+    function selectOption(i){
+      const q = state.filtered[state.index];
+      const opts = optionsDiv.querySelectorAll('.option');
+      opts.forEach((el,idx)=>{el.classList.remove('correct','wrong')});
+      if(i===q.a){
+        opts[i].classList.add('correct');
+        explanationDiv.textContent = 'Resposta correta. ' + q.exp;
+        if(!state.answers[state.index]){ state.score++; document.getElementById('score').textContent = state.score; }
+        state.answers[state.index] = {selected:i,correct:true};
+      } else {
+        opts[i].classList.add('wrong');
+        opts[q.a].classList.add('correct');
+        explanationDiv.textContent = 'Resposta incorrecta. ' + q.exp;
+        state.answers[state.index] = {selected:i,correct:false};
+      }
+    }
+
+    prevBtn.onclick = ()=>{
+      if(state.index>0){ state.index--; renderQuestion(); }
+    }
+    nextBtn.onclick = ()=>{
+      if(state.index < state.filtered.length-1){ state.index++; renderQuestion(); }
+    }
+
+    finishBtn.onclick = ()=>{
+      const total = state.filtered.length;
+      const score = state.score;
+      const date = new Date().toLocaleString();
+      saveHistory({date,disciplina:metaDisc.textContent,nivel:metaLevel.textContent,score,total});
+      showFinal(score,total);
+    }
+
+    function showFinal(score,total){
+      quizArea.style.display='none'; finalArea.style.display='block';
+      const perc = Math.round((score/total)*100);
+      document.getElementById('finalCard').innerHTML = `<h3>Resultado</h3><p class="small">Pontuação: ${score} / ${total} (${perc}%)</p><p class="small">Resumo das respostas:</p>` +
+        state.filtered.map((q,idx)=>{
+          const ans = state.answers[idx];
+          const sel = ans?String.fromCharCode(65+ans.selected):'-';
+          const ok = ans? (ans.correct? '✅':'❌') : '—';
+          return `<div style="margin-top:6px"><strong>P${idx+1}.</strong> ${q.q}<br><span class="small">Escolha: ${sel} — ${ok}</span><br><span class="small">Explicação: ${q.exp}</span></div>`;
+        }).join('');
+    }
+
+    function saveHistory(entry){
+      const arr = JSON.parse(localStorage.getItem('quizedu_history')||'[]'); arr.push(entry); localStorage.setItem('quizedu_history',JSON.stringify(arr)); updateHistory();
+    }
+
+    // Inicializar histórico
+    updateHistory();
+
+    // Expor perguntas ao console (para desenvolvedores)
+    console.log('Perguntas carregadas:', questions.length);
+  </script>
+</body>
+</html>
